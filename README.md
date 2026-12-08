@@ -19,7 +19,8 @@ A powerful Python script that allows you to scrape messages and media from Teleg
 
 Before running the script, you'll need:
 
-- Python 3.7 or higher
+- Python 3.12 or higher
+- UV installed
 - Telegram account
 - API credentials from Telegram
 
