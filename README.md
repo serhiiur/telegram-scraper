@@ -227,3 +227,9 @@ This tool is for educational purposes only. Make sure to:
 - Obtain necessary permissions before scraping
 - Use responsibly and ethically
 - Comply with data protection regulations
+
+## References
+
+- [Telegram API. Creating your Telegram Application](https://core.telegram.org/api/obtaining_api_id)
+- [Telethon official repository](https://codeberg.org/Lonami/Telethon)
+- [Telethon Documentation](https://docs.telethon.dev/en/stable/index.html)
