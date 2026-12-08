@@ -47,8 +47,9 @@ See locked versions in the [pyproject.toml](pyproject.toml) file.
 6. You'll receive:
    - `api_id`: A number
    - `api_hash`: A string of letters and numbers
-   
-Keep these credentials safe, you'll need them to run the script!
+
+Once the credentials are received, place them into the <ins>.env</ins> file under corresponding variables. See the template [.env.example](.env.example).
+
 
 ## Setup and Running 🔧
 
