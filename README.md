@@ -26,16 +26,12 @@ Before running the script, you'll need:
 
 ### Required Python packages
 
-```
-pip install -r requirements.txt
-```
+There are only 2 third-party packages used in this project:
+  - [aiohttp](https://github.com/aio-libs/aiohttp)
+  - [telethon](https://codeberg.org/Lonami/Telethon)
 
-Contents of `requirements.txt`:
-```
-telethon
-aiohttp
-asyncio
-```
+See locked versions in the [pyproject.toml](pyproject.toml) file.
+
 
 ## Getting Telegram API Credentials 🔑
 
