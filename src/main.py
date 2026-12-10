@@ -68,9 +68,7 @@ async def download_media(channel: str, message: Message) -> str | None:
     retries = 0
     while retries < MEDIA_MAX_RETRIES:
         try:
-            if isinstance(message.media, MessageMediaPhoto) or isinstance(
-                message.media, MessageMediaDocument
-            ):
+            if isinstance(message.media, (MessageMediaPhoto, MessageMediaDocument)):
                 media_path = await message.download_media(file=media_folder)
             if media_path:
                 print(f"Successfully downloaded media to: {media_path}")
