@@ -7,6 +7,7 @@ import sys
 import aiohttp
 from telethon import TelegramClient
 from telethon.errors import RPCError
+from telethon.tl.patched import Message
 from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto, PeerChannel
 
 from src import channels, config, export
@@ -36,7 +37,7 @@ parser.add_argument("--list", "-l", action="store_true", help="List account chan
 args = parser.parse_args()
 
 
-async def download_media(channel, message):
+async def download_media(channel: str, message: Message) -> str | None:
     if not message.media or not state["scrape_media"]:
         return None
 
@@ -81,7 +82,7 @@ async def download_media(channel, message):
     return media_path
 
 
-async def scrape_channel(channel, offset_id):
+async def scrape_channel(channel: str, offset_id: int) -> None:
     try:
         if channel.startswith("-"):
             entity = await client.get_entity(PeerChannel(int(channel)))
@@ -143,7 +144,7 @@ async def scrape_channel(channel, offset_id):
         print(f"Error with channel {channel}: {e}")
 
 
-async def continuous_scraping():
+async def continuous_scraping() -> None:
     global continuous_scraping_active
     continuous_scraping_active = True
 
@@ -159,7 +160,7 @@ async def continuous_scraping():
         continuous_scraping_active = False
 
 
-async def manage_channels():
+async def manage_channels() -> None:
     while True:
         print("\nMenu:")
         print("[A] Add new channel")
@@ -227,7 +228,7 @@ async def manage_channels():
                 print("Invalid option.")
 
 
-async def main():
+async def main() -> None:
     await client.start()
     if not any(vars(args).values()):
         try:
