@@ -71,9 +71,7 @@ async def scrape_channel(channel: str, offset_id: int) -> None:
         total_messages = 0
         processed_messages = 0
 
-        async for message in client.iter_messages(
-            entity, offset_id=offset_id, reverse=True
-        ):
+        async for _ in client.iter_messages(entity, offset_id=offset_id, reverse=True):
             total_messages += 1
 
         if total_messages == 0:
