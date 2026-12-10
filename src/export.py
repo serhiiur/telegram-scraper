@@ -63,7 +63,7 @@ def save_message_to_db(channel: str, message: Message, sender: User) -> None:
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             message.id,
-            message.date.strftime("%Y-%m-%d %H:%M:%S"),
+            message.date.strftime("%Y-%m-%d %H:%M:%S") if message.date else None,
             message.sender_id,
             getattr(sender, "first_name", None),
             getattr(sender, "last_name", None),
