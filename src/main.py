@@ -1,4 +1,3 @@
-import argparse
 import asyncio
 import os
 import sqlite3
@@ -10,31 +9,13 @@ from telethon.errors import RPCError
 from telethon.tl.patched import Message
 from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto, PeerChannel
 
-from src import channels, config, export
+from src import channels, cli, config, export
 
 MEDIA_MAX_RETRIES = 5
 
 state = config.load_state(config.STATE_FILE)
 config.save_state(state, config.STATE_FILE)
 client = TelegramClient("session", state["api_id"], state["api_hash"])
-
-parser = argparse.ArgumentParser(
-    description="A powerful Python script that allows you to scrape messages and media from Telegram channels using the Telethon library. Features include real-time continuous scraping, media downloading, and data export capabilities."
-)
-parser.add_argument("--add", "-a", metavar="id", help="Add new channel")
-parser.add_argument("--remove", "-r", metavar="id", help="Remove channel")
-parser.add_argument("--scrape", "-s", action="store_true", help="Scrape all channels")
-parser.add_argument("--toggle", "-t", action="store_true", help="Toggle media scraping")
-parser.add_argument(
-    "--continuous",
-    "-c",
-    action="store_true",
-    help="Continuous scraping",
-)
-parser.add_argument("--export", "-e", action="store_true", help="Export data")
-parser.add_argument("--view", "-v", action="store_true", help="View saved channels")
-parser.add_argument("--list", "-l", action="store_true", help="List account channels")
-args = parser.parse_args()
 
 
 async def download_media(channel: str, message: Message) -> str | None:
@@ -227,6 +208,7 @@ async def manage_channels() -> None:
 
 
 async def main() -> None:
+    args = cli.parse_args()
     await client.start()
     if not any(vars(args).values()):
         try:
