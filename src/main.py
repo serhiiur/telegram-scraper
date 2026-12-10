@@ -9,9 +9,7 @@ from telethon import TelegramClient
 from telethon.errors import RPCError
 from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto, PeerChannel
 
-import channels
-import config
-import export
+from src import channels, config, export
 
 MEDIA_MAX_RETRIES = 5
 
