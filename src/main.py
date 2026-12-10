@@ -6,8 +6,8 @@ import sys
 
 import aiohttp
 from telethon import TelegramClient
-from telethon.errors import FloodWaitError, RPCError
-from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto, PeerChannel, User
+from telethon.errors import RPCError
+from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto, PeerChannel
 
 import channels
 import config
