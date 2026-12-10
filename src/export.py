@@ -3,8 +3,13 @@ import json
 import os
 import sqlite3
 
+from telethon.tl.patched import Message
+from telethon.tl.types import User
 
-async def export_data(input):
+from src.types import State
+
+
+async def export_data(input: State) -> None:
     print("\nExporting data")
     for channel in input["channels"]:
         print(channel)
@@ -12,7 +17,7 @@ async def export_data(input):
         export_to_json(channel)
 
 
-def export_to_csv(channel):
+def export_to_csv(channel: str) -> None:
     db_file = os.path.join("data/" + channel, f"{channel}.db")
     csv_file = os.path.join("data/" + channel, f"{channel}.csv")
     conn = sqlite3.connect(db_file)
@@ -27,7 +32,7 @@ def export_to_csv(channel):
         writer.writerows(rows)
 
 
-def export_to_json(channel):
+def export_to_json(channel: str) -> None:
     db_file = os.path.join("data/" + channel, f"{channel}.db")
     json_file = os.path.join("data/" + channel, f"{channel}.json")
     conn = sqlite3.connect(db_file)
@@ -44,7 +49,7 @@ def export_to_json(channel):
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-def save_message_to_db(channel, message, sender):
+def save_message_to_db(channel: str, message: Message, sender: User) -> None:
     channel_dir = os.path.join(os.getcwd(), "data/" + channel)
     os.makedirs(channel_dir, exist_ok=True)
 
