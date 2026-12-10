@@ -78,6 +78,9 @@ python main.py
    - Your phone number (with country code) or bot, but use the phone number option when prompted second time.
    - Verification code (sent to your Telegram)
 
+**Note**: if your Telegram account uses MFA, Telethon will also prompt you to provide the password.
+
+
 ## Initial Scraping Behavior 🕒
 
 When scraping a channel for the first time, please note:
